@@ -1,16 +1,16 @@
 import { expect, Locator, Page } from '@playwright/test'
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker'
 
 export class OrderPage {
   readonly page: Page
   readonly title: Locator
   readonly statusButton: Locator
   readonly createOrderButton: Locator
-  readonly nameInput: Locator;
-  readonly phoneInput: Locator;
-  readonly commentInput: Locator;
+  readonly nameInput: Locator
+  readonly phoneInput: Locator
+  readonly commentInput: Locator
   readonly confirmationPopup: Locator
-  readonly logOutButton: Locator;
+  readonly logOutButton: Locator
 
   constructor(page: Page) {
     this.page = page
@@ -24,7 +24,7 @@ export class OrderPage {
     this.logOutButton = page.getByTestId('logout-button')
   }
 
-  async checkInnerComponents (): Promise<void> {
+  async checkInnerComponents(): Promise<void> {
     await expect(this.title).toBeVisible()
     await expect(this.statusButton).toBeVisible()
     await expect(this.createOrderButton).toBeVisible()
@@ -33,16 +33,14 @@ export class OrderPage {
     await expect(this.commentInput).toBeVisible()
     await this.checkCreateOrderButtonEnabled(false)
   }
-  async createOrder (): Promise<void> {
-    await this.nameInput.fill (faker.person.firstName());
-    await this.phoneInput.fill (faker.phone.number());
-    await this.commentInput.fill (faker.lorem.sentence(5));
-    await this.createOrderButton.click();
+  async createOrder(): Promise<void> {
+    await this.nameInput.fill(faker.person.firstName())
+    await this.phoneInput.fill(faker.phone.number())
+    await this.commentInput.fill(faker.lorem.sentence(5))
+    await this.createOrderButton.click()
     await expect(this.confirmationPopup).toBeVisible()
   }
-  async checkCreateOrderButtonEnabled (enabled: boolean): Promise<void> {
-    await expect (this.createOrderButton).toBeEnabled({ enabled })
+  async checkCreateOrderButtonEnabled(enabled: boolean): Promise<void> {
+    await expect(this.createOrderButton).toBeEnabled({ enabled })
   }
 }
-
-

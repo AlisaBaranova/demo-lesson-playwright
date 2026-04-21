@@ -9,13 +9,11 @@ export class LoginPage {
   readonly usernameField: Locator
   readonly passwordField: Locator
 
-
   constructor(page: Page) {
     this.page = page
     this.signInButton = page.getByTestId('signIn-button')
     this.usernameField = page.getByTestId('username-input')
     this.passwordField = page.getByTestId('password-input')
-
   }
 
   async open() {
@@ -28,7 +26,7 @@ export class LoginPage {
     await this.signInButton.click()
     return new OrderPage(this.page)
   }
-  async checkInnerComponents (): Promise<void> {
+  async checkInnerComponents(): Promise<void> {
     await expect(this.usernameField).toBeVisible()
     await expect(this.passwordField).toBeVisible()
     await expect(this.signInButton).toBeVisible()
